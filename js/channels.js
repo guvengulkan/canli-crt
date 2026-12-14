@@ -54,7 +54,12 @@ const CH = {
   venice: 'UCMpn1qLudF-zb4M4bqxLIbw',
   hkPeak: 'UCNcY1o1xGgTX_19w0cXes9g',
   sydneyCam: 'UCSsQ9sUrJxJTZgsBVevamJQ',
-  webcamSydney: 'UCLav_kTu9PmAEChvGyrPbhQ'
+  webcamSydney: 'UCLav_kTu9PmAEChvGyrPbhQ',
+  eiffel: 'UCMPbcIpNDqQCrqJ0Tf_QpAg',
+  eiffel2: 'UCpoZWK1NFFs3_LOZKwEJM9w',
+  kyoto: 'UCjPBI3613W2r5R0_QH0_rZQ',
+  kyoto2: 'UCGYs8S82QtfP__XHQmym1dQ',
+  amsterdam: 'UCCbkDvw6wI4Z5VX3BhSuw7w'
 };
 const CAMZONE = (host, ch, v) => 'https://' + host + '.camzonecdn.com/' + (v || 'v1.3') + '/CamzoneStreamPlayer?iframe=yes&channel=' + ch + '&muted=yes';
 const HOUSTON = (id) => 'https://ams-28635.antmedia.cloud:5443/live/play.html?id=' + id + '&playOrder=hls';
@@ -266,16 +271,12 @@ window.CATEGORIES = [
   },
   {
     name: 'Manzara',
-    icon: 'M3 20V10h5v10 M8 20V4h7v16 M15 20v-8h6v8 M2 20h20',
+    icon: 'M2 18h20 M6 18a6 6 0 0 1 12 0 M12 7V4 M5.6 9.6 3.5 7.5 M18.4 9.6l2.1-2.1',
     channels: [
       { name: 'Fuji Dağı', place: 'Japonya', by: 'FujigokoTV',
         sources: [{ ytChannel: CH.fuji }] },
       { name: 'Fuji Dağı 365', place: 'Japonya', by: 'YouTube',
         sources: [{ yt: 'aog6ANm9jgw' }, { ytChannel: CH.fuji }] },
-      { name: 'Jackson Hole meydanı', place: 'Wyoming, ABD', by: 'See Jackson Hole',
-        sources: [{ ytChannel: CH.jacksonHole }] },
-      { name: 'Shibuya kavşağı', place: 'Tokyo, Japonya', by: 'TV Asahi',
-        sources: [{ yt: 'Hc0s7dr0iUc' }] },
       { name: 'Alp panoramaları', place: 'Avusturya, İsviçre, İtalya', by: 'feratel',
         sources: [{ ytChannel: CH.feratel }, { yt: 'NvDIicBR1s4' }] },
       { name: 'Japonya trenleri', place: 'Osaka ve Kyoto, Japonya', by: 'Railway Live Kuma',
@@ -284,6 +285,24 @@ window.CATEGORIES = [
         sources: [{ ytChannel: CH.shinkansen }] },
       { name: 'Uludağ', place: 'Bursa, Türkiye (kış)', by: 'Uludağ Kayak Merkezi',
         sources: [{ yt: 'PTzoV6fYVlg' }, { ytChannel: CH.uludag }] },
+      { name: 'Niagara Şelalesi', place: 'Kanada / ABD', by: 'EarthCam',
+        sources: [{ yt: 'qx7gry390YA' }, { yt: 'UAB9wLwku3g' }, { yt: 'htIU675PjQ8' }] },
+      { name: 'Asama Dağı', place: 'Gunma, Japonya', by: 'YouTube',
+        sources: [{ yt: 'WwTMgrwpp2I' }] },
+      { name: 'Hamnøy köyü', place: 'Lofoten, Norveç', by: 'YouTube',
+        sources: [{ yt: 'Abg3SdYDaQk' }, { yt: 'Q6j50GaGM9g' }] },
+      { name: 'Geiranger Fiyordu', place: 'Geiranger, Norveç', by: 'YouTube',
+        sources: [{ yt: 'Oz7n_6zvIZY' }] }
+    ]
+  },
+  {
+    name: 'Mekanlar',
+    icon: 'M3 20V10h5v10 M8 20V4h7v16 M15 20v-8h6v8 M2 20h20',
+    channels: [
+      { name: 'Jackson Hole meydanı', place: 'Wyoming, ABD', by: 'See Jackson Hole',
+        sources: [{ ytChannel: CH.jacksonHole }] },
+      { name: 'Shibuya kavşağı', place: 'Tokyo, Japonya', by: 'TV Asahi',
+        sources: [{ yt: 'Hc0s7dr0iUc' }] },
       { name: 'Haliç ve Galata', place: 'İstanbul, Türkiye', by: 'YouTube',
         sources: [{ yt: 'MJNan51FocA' }] },
       { name: 'İstanbul Boğazı', place: 'İstanbul, Türkiye', by: 'Bosphorus Observer',
@@ -294,18 +313,26 @@ window.CATEGORIES = [
         sources: [{ yt: 'r1VOcQ1xUN0' }, { ytChannel: CH.hkPeak }] },
       { name: 'Sidney Opera Binası', place: 'Sidney, Avustralya', by: 'Sydney Live Camera',
         sources: [{ yt: 'KPrrWB1eo1I' }, { ytChannel: CH.sydneyCam }, { yt: 'Fy8_xLMkAXc' }, { ytChannel: CH.webcamSydney }] },
-      { name: 'Niagara Şelalesi', place: 'Kanada / ABD', by: 'EarthCam',
-        sources: [{ yt: 'qx7gry390YA' }, { yt: 'UAB9wLwku3g' }, { yt: 'htIU675PjQ8' }] },
-      { name: 'Asama Dağı', place: 'Gunma, Japonya', by: 'YouTube',
-        sources: [{ yt: 'WwTMgrwpp2I' }] },
-      { name: 'Hamnøy köyü', place: 'Lofoten, Norveç', by: 'YouTube',
-        sources: [{ yt: 'Abg3SdYDaQk' }, { yt: 'Q6j50GaGM9g' }] },
-      { name: 'Geiranger Fiyordu', place: 'Geiranger, Norveç', by: 'YouTube',
-        sources: [{ yt: 'Oz7n_6zvIZY' }] },
       { name: 'Prag panoraması', place: 'Prag, Çekya', by: 'CamStreamer',
         sources: [{ yt: 'kvYMIaXclIE' }, { yt: '0FvTdT3EJY4' }] },
       { name: 'Santorini Oia', place: 'Santorini, Yunanistan', by: 'YouTube',
-        sources: [{ yt: 'S7tTwwLjdss' }] }
+        sources: [{ yt: 'S7tTwwLjdss' }] },
+      { name: 'Eyfel Kulesi', place: 'Paris, Fransa', by: 'Eiffel Tower Live Cam',
+        sources: [{ ytChannel: CH.eiffel }, { yt: 'vcn9CTBnJg8' }, { ytChannel: CH.eiffel2 }] },
+      { name: 'Kiyomizu ve Yasaka', place: 'Kyoto, Japonya', by: 'Kyoto Live Webcam',
+        sources: [{ ytChannel: CH.kyoto }, { ytChannel: CH.kyoto2 }] },
+      { name: 'Amsterdam kanalları', place: 'Amsterdam, Hollanda', by: 'Amsterdam Live',
+        sources: [{ yt: 'gLBSnAN-D6I' }, { ytChannel: CH.amsterdam }] },
+      { name: 'Dublin', place: 'Dublin, İrlanda', by: 'EarthCam',
+        sources: [{ yt: '3nyPER2kzqk' }] },
+      { name: 'Tower Bridge', place: 'Londra, İngiltere', by: 'YouTube',
+        sources: [{ yt: 'KIl5xCRRff8' }, { yt: 'x-Ri210TiMw' }] },
+      { name: 'Big Ben', place: 'Londra, İngiltere', by: 'YouTube',
+        sources: [{ yt: 'D3zR22ZmJ8U' }] },
+      { name: 'Kız Kulesi ve Galata', place: 'İstanbul, Türkiye', by: 'YouTube',
+        sources: [{ yt: 'i-_IPXed44o' }] },
+      { name: 'İstanbul 7/24', place: 'İstanbul, Türkiye', by: 'YouTube',
+        sources: [{ yt: '5UOLtygL3q8' }] }
     ]
   }
 ];

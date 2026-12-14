@@ -314,7 +314,7 @@
     else if (e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); step(-1); }
     else if (e.key === 'r' || e.key === 'R') surprise();
     else if (e.key === 'm' || e.key === 'M') setMuted(!state.muted);
-    else if (/^[1-8]$/.test(e.key)) { const c = Number(e.key) - 1; if (CATS[c]) tune(c, firstAvailable(c), 1); }
+    else if (/^[1-9]$/.test(e.key)) { const c = Number(e.key) - 1; if (CATS[c]) tune(c, firstAvailable(c), 1); }
   });
 
   // #21 gibi bağlantıyla doğrudan kanal aç
