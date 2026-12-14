@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canlı CRT · Dünyanın canlı kameraları</title>
+<meta name="description" content="Dünyanın herkese açık canlı kameraları, eski bir televizyonun ekranında. Hayvanlar, kuşlar, doğa, okyanus, akvaryum, uzay, çiftlik ve manzara.">
+<meta name="theme-color" content="#1F3A3D">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='5' width='28' height='22' rx='5' fill='%236B4226'/%3E%3Crect x='5' y='8' width='17' height='16' rx='4' fill='%2335c3d6'/%3E%3Ccircle cx='26' cy='12' r='2' fill='%23F1E7CF'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=VT323&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <h1>Canlı CRT</h1>
+    <p>Dünyanın herkese açık canlı kameraları, eski bir televizyonun ekranında. Bir kategori seç, kanalı çevir.</p>
+  </header>
+
+  <main class="main">
+    <section class="tv" aria-label="Televizyon">
+      <div class="tv-row">
+        <div class="bezel">
+          <div class="screen flicker" id="screen">
+            <div class="player-slot" id="playerSlot"></div>
+
+            <div class="osd" id="osd" aria-live="polite">
+              <div class="osd-left">
+                <div class="osd-ch">KANAL <span id="osdNum">11</span></div>
+                <div class="osd-cat" id="osdCat">Hayvanlar</div>
+              </div>
+              <div class="osd-live" id="osdLive"><span class="dot" aria-hidden="true"></span><span id="osdLiveText">CANLI</span></div>
+              <div class="osd-bottom">
+                <div class="osd-name" id="osdName"></div>
+                <div class="osd-src" id="osdSrc"></div>
+              </div>
+            </div>
+
+            <div class="message" id="message" hidden></div>
+            <div class="off" id="offScreen" hidden>
+              <div>Televizyon kapalı. Açmak için güç düğmesine bas.</div>
+            </div>
+
+            <div class="static" id="static" aria-hidden="true" hidden>
+              <svg width="100%" height="100%" preserveAspectRatio="none" aria-hidden="true">
+                <filter id="crt-noise"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"></feTurbulence><feColorMatrix type="saturate" values="0"></feColorMatrix></filter>
+                <rect width="100%" height="100%" filter="url(#crt-noise)"></rect>
+              </svg>
+              <div class="roll"></div>
+            </div>
+            <div class="scanlines" aria-hidden="true"></div>
+            <div class="vignette" aria-hidden="true"></div>
+            <div class="glare" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="readout">
+            <div class="label">Kanal</div>
+            <div class="digits" id="digits">11</div>
+          </div>
+
+          <button type="button" class="knob" id="knob" aria-label="Sonraki kanala çevir"><span aria-hidden="true"></span></button>
+
+          <div class="updown">
+            <button type="button" class="key" id="prevBtn" aria-label="Önceki kanal">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
+            </button>
+            <button type="button" class="key" id="nextBtn" aria-label="Sonraki kanal">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+          </div>
+
+          <button type="button" class="key wide" id="soundBtn" aria-pressed="false">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path id="soundWave" d="M16 9c1.5 1.5 1.5 4.5 0 6" opacity=".25"/></svg>
+            <span id="soundLabel">Sesi aç</span>
+          </button>
+
+          <button type="button" class="key wide" id="randomBtn">Rastgele kanal</button>
+
+          <button type="button" class="power" id="powerBtn" aria-pressed="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 3v9"/><path d="M6.5 7a8 8 0 1 0 11 0"/></svg>
+            <span id="powerLabel">Kapat</span>
+          </button>
+
+          <div class="grille" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div class="presets">
+        <div class="presets-head">
+          <h2>Kategori seç</h2>
+          <div>Canlı CRT · renkli televizyon</div>
+        </div>
+        <div class="preset-row" id="presetRow"></div>
+      </div>
+    </section>
+
+    <section class="guide" aria-label="Kanal rehberi">
+      <div class="guide-head">
+        <h2><span id="guideCat">Hayvanlar</span> kanalları</h2>
+        <p>Klavye: ↑ ↓ kanal, 1-8 kategori, R rastgele.</p>
+      </div>
+      <div class="guide-row" id="guideRow"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Bütün kanallar elle seçilir. Yalnızca herkese açık, ailece izlenebilecek yayınlar yer alır: hayvanlar, doğa, deniz, gökyüzü. Kapanan yayınlar otomatik atlanır.</p>
+    <p class="small">Görüntüler yayıncılarına aittir (explore.org, Cornell Lab, Monterey Bay Aquarium, Georgia Aquarium, Sen, NASA ve diğerleri). Bu site yalnızca onların herkese açık oynatıcılarını gösterir.</p>
+  </footer>
+</div>
+
+<script src="js/channels.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
