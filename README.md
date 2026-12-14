@@ -20,4 +20,4 @@ Kural: yalnızca herkese açık, ailece izlenebilecek yayınlar.
 `node tools/check-streams.mjs` listedeki yayınların şu an canlı olup olmadığını yazar (Node 18+).
 
 ## Klavye
-↑ ↓ kanal, 1-8 kategori, R rastgele, M ses. `#21` gibi bir adresle doğrudan kanal açılır.
+↑ ↓ kanal, 1-8 kategori, R rastgele, M ses. `#205` gibi bir adresle doğrudan kanal açılır.

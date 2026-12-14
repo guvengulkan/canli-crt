@@ -20,7 +20,7 @@
   let player = null, timers = [], osdTimer = null, staticTimer = null;
 
   // ---------- yardımcılar ----------
-  const num = (c, i) => String((c + 1) * 10 + i + 1);
+  const num = (c, i) => String((c + 1) * 100 + i + 1);
   const key = (c, i) => c + '-' + i;
   function loadOffline() {
     try { return JSON.parse(sessionStorage.getItem('crt-offline') || '{}'); } catch (e) { return {}; }
@@ -164,7 +164,7 @@
     if (src.iframe) {
       // Açık web kamerası sitesinin oynatıcısı: canlılığı dışarıdan okunamaz, yüklenirse yayında sayılır.
       f.src = src.iframe;
-      f.className = 'ozolio';
+      f.className = 'webcam';
       let loaded = false;
       f.addEventListener('load', () => { loaded = true; if (token === state.token) setLive('live'); });
       later(() => { if (!loaded) next(); }, LOAD_GIVEUP_MS);
@@ -319,7 +319,7 @@
 
   // #21 gibi bağlantıyla doğrudan kanal aç
   function fromHash() {
-    const m = /^#(\d)(\d)$/.exec(location.hash);
+    const m = /^#(\d)(\d{1,2})$/.exec(location.hash); // #105, eski #15 de çalışır
     if (!m) return null;
     const c = Number(m[1]) - 1, i = Number(m[2]) - 1;
     if (CATS[c] && CATS[c].channels[i]) return [c, i];

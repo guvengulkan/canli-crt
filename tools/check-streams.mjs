@@ -39,7 +39,7 @@ for (const [ci, cat] of cats.entries()) {
     for (const s of ch.sources) results.push(await check(s));
     const ok = results.some((r) => r === 'CANLI' || r === 'açılıyor');
     if (!ok) bad++;
-    console.log(`${ok ? '✓' : '✗'} ${(ci + 1) * 10 + i + 1}  ${cat.name} / ${ch.name}: ${results.join(', ')}`);
+    console.log(`${ok ? '✓' : '✗'} ${(ci + 1) * 100 + i + 1}  ${cat.name} / ${ch.name}: ${results.join(', ')}`);
   }
 }
 console.log(bad ? `\n${bad} kanal şu an yayında görünmüyor.` : '\nBütün kanallar yayında.');
